@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Frontend Mini Apps 1–10</title>
+<style>
+body{font-family:Arial;background:#f4f4f4;padding:20px}
+section{background:#fff;padding:15px;margin-bottom:20px;border-radius:8px}
+h2{margin-top:0}
+input,button{padding:6px;margin:4px}
+.dark{background:#111;color:#fff}
+.progress{height:8px;background:#ddd;border-radius:4px;overflow:hidden}
+.progress div{height:100%;background:#4f46e5;width:0%}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5)}
+.modal-content{background:#fff;padding:20px;margin:100px auto;width:300px;border-radius:6px}
+.toast{position:fixed;bottom:20px;right:20px;background:#000;color:#fff;padding:10px;border-radius:6px;display:none}
+.tab button{margin-right:5px}
+.highlight{background:yellow}
+.widget{padding:10px;background:#e5e7eb;margin:5px;border-radius:6px}
+.route{display:none}
+.focusable:focus{outline:3px solid blue}
+.card{padding:10px;background:#e5e7eb;margin:5px;border-radius:6px}
+.error{color:red}
+.pref{background:#dbeafe;padding:8px;margin:5px}
+.card{background:#e5e7eb;padding:10px;margin:5px;border-radius:6px}
+.error{color:red}
+.highlight{background:yellow}
+</style>
+</head>
+<body>
+
+<!-- 1. USER REGISTRATION -->
+<section>
+<h1>1.Build a User Registration App with strict input validation.</h1>
+<input id="rUser" placeholder="Username">
+<input id="rPass" type="password" placeholder="Password">
+<button onclick="register()">Register</button>
+<p id="rMsg"></p>
+</section>
+
+<!-- 2. LOGIN WITH RETRY -->
+<section>
+<h1>2.Create a Login App with error handling and retry limit.</h1>
+<input id="lUser" placeholder="Username">
+<input id="lPass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="lMsg"></p>
+</section>
+
+<!-- 3. EMPLOYEE LIST -->
+<section>
+<h1>3.Build a Dynamic Employee List App from form input.</h1>
+<input id="emp"><button onclick="addEmp()">Add</button>
+<ul id="empList"></ul>
+</section>
+
+<!-- 4. STUDENT MANAGEMENT -->
+<section>
+<h1>4.Create a Student Management Mini-App.</h1>
+<input id="stu"><button onclick="addStu()">Add</button>
+<ul id="stuList"></ul>
+</section>
+
+<!-- 5. REUSABLE VALIDATION -->
+<section>
+<h1>5.Build a Form Validation System using reusable functions.</h1>
+<input id="val"><button onclick="validate()">Check</button>
+<p id="valMsg"></p>
+</section>
+
+<!-- 6. SIMPLE DASHBOARD -->
+<section>
+<h1>6.Create a Simple Dashboard UI with static metrics.</h1>
+<p>Total Users: <span id="dUsers">0</span></p>
+<p>Total Employees: <span id="dEmp">0</span></p>
+</section>
+
+<!-- 7. SEARCH FILTER -->
+<section>
+<h1>7.Build a Search Filter App for employee names.</h1>
+<input onkeyup="filterNames(this.value)">
+<ul id="nameList"><li>Ram</li><li>Sam</li><li>Kumar</li></ul>
+</section>
+
+<!-- 8. THEME TOGGLE -->
+<section>
+<h1>8.Create a Theme Toggle App with saved preference.</h1>
+<button onclick="toggleTheme()">Toggle Theme</button>
+</section>
+
+<!-- 9. PAGINATION -->
+<section>
+<h1>9.Build a Pagination Logic App for large lists.</h1>
+<div id="pageData"></div>
+<button onclick="prev()">Prev</button>
+<button onclick="next()">Next</button>
+</section>
+
+<!-- 10. PROFILE SAVE -->
+<section>
+<h1>10.Create a Profile Edit & Save App using localStorage.</h1>
+<input id="pName" placeholder="Your Name">
+<button onclick="saveProfile()">Save</button>
+</section>
+<!-- 11. TASK MANAGER -->
+<section>
+<h2>11. Task Manager with Filter</h2>
+<input id="taskText" placeholder="Task">
+<select id="taskStatus">
+<option>Pending</option><option>Completed</option>
+</select>
+<button onclick="addTask()">Add</button>
+<select onchange="filterTasks(this.value)">
+<option>All</option><option>Pending</option><option>Completed</option>
+</select>
+<ul id="taskList"></ul>
+</section>
+
+<!-- 12. NOTES AUTO SAVE -->
+<section>
+<h2>12. Notes Auto Save</h2>
+<textarea id="note" rows="4" cols="40"></textarea>
+</section>
+
+<!-- 13. TABLE SORT & FILTER -->
+<section>
+<h2>13. Dynamic Table</h2>
+<input placeholder="Filter" onkeyup="filterTable(this.value)">
+<table border="1" width="100%">
+<thead><tr><th onclick="sortTable()">Name</th><th>Age</th></tr></thead>
+<tbody id="tbl">
+<tr><td>Ram</td><td>25</td></tr>
+<tr><td>Sam</td><td>30</td></tr>
+</tbody>
+</table>
+</section>
+
+<!-- 14. MODAL -->
+<section>
+<h2>14. Reusable Modal</h2>
+<button onclick="openModal()">Open Modal</button>
+</section>
+<div class="modal" id="modal">
+<div class="modal-content">
+<p>This is modal</p>
+<button onclick="closeModal()">Close</button>
+</div>
+</div>
+
+<!-- 15. MULTI STEP FORM -->
+<section>
+<h2>15. Multi Step Form</h2>
+<div class="progress"><div id="bar"></div></div>
+<div id="step1"><input placeholder="Name"><button onclick="nextStep()">Next</button></div>
+<div id="step2" style="display:none"><input placeholder="Email"><button onclick="nextStep()">Finish</button></div>
+</section>
+
+<!-- 16. AUTOCOMPLETE -->
+<section>
+<h2>16. Search Suggestions</h2>
+<input onkeyup="suggest(this.value)">
+<ul id="suggestions"></ul>
+</section>
+
+<!-- 17. SETTINGS DASHBOARD -->
+<section>
+<h2>17. Settings Dashboard</h2>
+<label><input type="checkbox" onchange="saveSetting(this)"> Enable Alerts</label>
+</section>
+
+<!-- 18. FORM DRAFT -->
+<section>
+<h2>18. Form Draft Save</h2>
+<input id="draft" placeholder="Draft text" onkeyup="saveDraft()">
+</section>
+
+<!-- 19. ACTIVITY LOGGER -->
+<section>
+<h2>19. User Activity Logger</h2>
+<button onclick="logActivity('Clicked Button')">Click Me</button>
+<ul id="logs"></ul>
+</section>
+
+<!-- 20. TOAST -->
+<section>
+<h2>20. Toast Notification</h2>
+<button onclick="showToast('Saved Successfully')">Show Toast</button>
+</section>
+<div class="toast" id="toast"></div>
+<!-- 21. CRUD APP -->
+<section>
+<h2>21. CRUD App</h2>
+<input id="crudInput"><button onclick="addCrud()">Add</button>
+<ul id="crudList"></ul>
+</section>
+
+<!-- 22. DEPENDENT DROPDOWN -->
+<section>
+<h2>22. Dynamic Dropdown</h2>
+<select id="country" onchange="loadCities()">
+<option value="">Select Country</option>
+<option>India</option><option>USA</option>
+</select>
+<select id="city"></select>
+</section>
+
+<!-- 23. CONDITIONAL VALIDATION -->
+<section>
+<h2>23. Conditional Validation</h2>
+<select id="role" onchange="checkRole()">
+<option>User</option><option>Admin</option>
+</select>
+<input id="code" placeholder="Admin Code" disabled>
+</section>
+
+<!-- 24. TABLE EDIT -->
+<section>
+<h2>24. Table Edit</h2>
+<table border="1">
+<tbody id="editTbl">
+<tr><td contenteditable="true">Ram</td></tr>
+<tr><td contenteditable="true">Sam</td></tr>
+</tbody>
+</table>
+</section>
+
+<!-- 25. DUPLICATE PREVENT -->
+<section>
+<h2>25. Prevent Duplicate Entry</h2>
+<input id="dup"><button onclick="addDup()">Add</button>
+<ul id="dupList"></ul>
+</section>
+
+<!-- 26. LIVE SEARCH -->
+<section>
+<h2>26. Live Search & Highlight</h2>
+<input onkeyup="liveSearch(this.value)">
+<p id="text">Frontend Developer Interview</p>
+</section>
+
+<!-- 27. TABS -->
+<section>
+<h2>27. Tab Switch</h2>
+<div class="tab">
+<button onclick="openTab(1)">Tab1</button>
+<button onclick="openTab(2)">Tab2</button>
+</div>
+<div id="tab1">Content One</div>
+<div id="tab2" style="display:none">Content Two</div>
+</section>
+
+<!-- 28. DATA STORE -->
+<section>
+<h2>28. Client Data Store</h2>
+<input id="store"><button onclick="saveStore()">Save</button>
+</section>
+
+<!-- 29. DASHBOARD SUMMARY -->
+<section>
+<h2>29. Dashboard Summary</h2>
+<button onclick="genSummary()">Generate</button>
+<p id="summary"></p>
+</section>
+
+<!-- 30. REUSABLE FORM -->
+<section>
+<h2>30. Reusable Form Component</h2>
+<div id="form"></div>
+</section>
+
+<!-- 31. STATE MANAGEMENT -->
+<section>
+<h2>31. State Management (Pure JS)</h2>
+<button onclick="updateState(1)">+</button>
+<button onclick="updateState(-1)">-</button>
+<p id="stateVal"></p>
+</section>
+
+<!-- 32. ROLE BASED UI -->
+<section>
+<h2>32. Role Based UI</h2>
+<select onchange="setRole(this.value)">
+<option>User</option><option>Admin</option>
+</select>
+<p id="adminPanel" style="display:none">Admin Panel Visible</p>
+</section>
+
+<!-- 33. CLIENT SIDE ROUTER -->
+<section>
+<h2>33. Client Side Router</h2>
+<button onclick="route('home')">Home</button>
+<button onclick="route('about')">About</button>
+<div id="home" class="route">Home Page</div>
+<div id="about" class="route">About Page</div>
+</section>
+
+<!-- 34. FORM RULES ENGINE -->
+<section>
+<h2>34. Form Rules Engine</h2>
+<input id="age" placeholder="Age" onkeyup="checkRules()">
+<p id="ruleMsg"></p>
+</section>
+
+<!-- 35. DYNAMIC DASHBOARD -->
+<section>
+<h2>35. Dynamic Dashboard Widgets</h2>
+<button onclick="addWidget()">Add Widget</button>
+<div id="widgets"></div>
+</section>
+
+<!-- 36. OFFLINE FIRST FORM -->
+<section>
+<h2>36. Offline First Form</h2>
+<input id="offlineInput" placeholder="Type here">
+</section>
+
+<!-- 37. SESSION EXPIRY -->
+<section>
+<h2>37. Session Expiry Warning</h2>
+<button onclick="startSession()">Start Session</button>
+<p id="sessionMsg"></p>
+</section>
+
+<!-- 38. DYNAMIC CONTENT -->
+<section>
+<h2>38. Dynamic Content Loader</h2>
+<button onclick="loadContent()">Load Content</button>
+<p id="content"></p>
+</section>
+
+<!-- 39. KEYBOARD ACCESSIBILITY -->
+<section>
+<h2>39. Keyboard Accessibility</h2>
+<button class="focusable">Button 1</button>
+<button class="focusable">Button 2</button>
+</section>
+
+<!-- 40. THEME CUSTOMIZER -->
+<section>
+<h2>40. Theme Customization</h2>
+<input type="color" onchange="setTheme(this.value)">
+</section>
+
+<!-- 41 MINI ADMIN PANEL -->
+<section>
+<h2>41. Mini Admin Panel</h2>
+<input id="adminUserInput" placeholder="User name">
+<button onclick="addAdminUser()">Add User</button>
+<ul id="adminUserList"></ul>
+</section>
+
+<!-- 42 USER ONBOARDING -->
+<section>
+<h2>42. User Onboarding Flow</h2>
+<p id="onboardText">Welcome - Step 1</p>
+<button onclick="nextOnboardStep()">Next</button>
+</section>
+
+<!-- 43 REPORTING DASHBOARD -->
+<section>
+<h2>43. Reporting Dashboard</h2>
+<div class="card">Total Sales: ₹50,000</div>
+<div class="card">Total Users: 120</div>
+<div class="card">Orders Today: 35</div>
+</section>
+
+<!-- 44 FORM WORKFLOW -->
+<section>
+<h2>44. Form-Based Workflow</h2>
+<input id="workflowInput" placeholder="Enter step data">
+<button onclick="submitWorkflow()">Submit Step</button>
+<p id="workflowMsg"></p>
+</section>
+
+<!-- 45 ERROR HANDLING -->
+<section>
+<h2>45. Dashboard Error Handling</h2>
+<button onclick="loadDashboardData()">Load Data</button>
+<p id="errorMsg" class="error"></p>
+</section>
+
+<!-- 46 SEARCH + FILTER DASHBOARD -->
+<section>
+<h2>46. Search + Filter Dashboard</h2>
+<input onkeyup="filterDashboard(this.value)" placeholder="Search role">
+<ul id="dashboardList">
+<li>Admin</li>
+<li>User</li>
+<li>Manager</li>
+<li>Editor</li>
+</ul>
+</section>
+
+<!-- 47 USER PREFERENCES -->
+<section>
+<h2>47. User Preferences Management</h2>
+<select onchange="saveUserPreference(this.value)">
+<option value="">Select Theme</option>
+<option>Light</option>
+<option>Dark</option>
+</select>
+<p id="prefResult"></p>
+</section>
+
+<!-- 48 UI COMPONENT LIBRARY -->
+<section>
+<h2>48. UI Component Library Demo</h2>
+<button>Primary Button</button>
+<input placeholder="Text Input">
+<div class="card">Card Component</div>
+</section>
+
+<!-- 49 PERFORMANCE OPTIMIZED LIST -->
+<section>
+<h2>49. Performance Optimized List</h2>
+<button onclick="renderBigList()">Render 1000 Items</button>
+<ul id="bigList"></ul>
+</section>
+
+<!-- 50 COMPANY READY MINI APP -->
+<section>
+<h2>50. Company-Ready Frontend Mini App</h2>
+<input id="finalTaskInput" placeholder="Add task">
+<button onclick="addFinalTask()">Add</button>
+<ul id="finalTaskList"></ul>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+// 1. Registration
+function register(){
+ if(rUser.value.length<3||rPass.value.length<6){rMsg.innerText='Invalid';return}
+ localStorage.setItem('user',JSON.stringify({u:rUser.value,p:rPass.value}))
+ rMsg.innerText='Registered'
+ updateDashboard()
+}
+
+// 2. Login
+let tries=0
+function login(){
+ let u=JSON.parse(localStorage.getItem('user'))
+ if(!u)return
+ if(lUser.value===u.u&&lPass.value===u.p){lMsg.innerText='Success';tries=0}
+ else{tries++;lMsg.innerText=tries>=3?'Locked':'Failed'}
+}
+
+// 3. Employees
+let employees=[]
+function addEmp(){employees.push(emp.value);empList.innerHTML=employees.map(e=>`<li>${e}</li>`).join('');updateDashboard()}
+
+// 4. Students
+let students=[]
+function addStu(){students.push(stu.value);stuList.innerHTML=students.map(s=>`<li>${s}</li>`).join('')}
+
+// 5. Validation
+const isEmpty=x=>x.trim()===''
+function validate(){valMsg.innerText=isEmpty(val.value)?'Empty':'Valid'}
+
+// 6. Dashboard
+function updateDashboard(){dUsers.innerText=localStorage.getItem('user')?1:0;dEmp.innerText=employees.length}
+
+// 7. Filter
+function filterNames(q){[...nameList.children].forEach(li=>li.style.display=li.innerText.toLowerCase().includes(q.toLowerCase())?'':'none')}
+
+// 8. Theme
+function toggleTheme(){document.body.classList.toggle('dark');localStorage.theme=document.body.className}
+if(localStorage.theme)document.body.className=localStorage.theme
+
+// 9. Pagination
+let data=[1,2,3,4,5,6,7,8],page=0
+function renderPage(){pageData.innerText=data.slice(page*2,page*2+2)}
+function next(){if((page+1)*2<data.length)page++;renderPage()}
+function prev(){if(page>0)page--;renderPage()}
+renderPage()
+
+// 10. Profile
+function saveProfile(){localStorage.pName=pName.value}
+pName.value=localStorage.pName||''
+// 11 Tasks
+let tasks=[]
+function addTask(){tasks.push({t:taskText.value,s:taskStatus.value});renderTasks()}
+function filterTasks(f){renderTasks(f)}
+function renderTasks(f='All'){taskList.innerHTML='';tasks.filter(x=>f==='All'||x.s===f).forEach(x=>taskList.innerHTML+=`<li>${x.t} - ${x.s}</li>`)}
+
+// 12 Notes
+note.value=localStorage.note||''
+note.onkeyup=()=>localStorage.note=note.value
+
+// 13 Table
+let asc=true
+function sortTable(){let rows=[...tbl.rows].sort((a,b)=>asc?a.cells[0].innerText.localeCompare(b.cells[0].innerText):b.cells[0].innerText.localeCompare(a.cells[0].innerText));asc=!asc;tbl.innerHTML='';rows.forEach(r=>tbl.appendChild(r))}
+function filterTable(q){[...tbl.rows].forEach(r=>r.style.display=r.cells[0].innerText.includes(q)?'':'none')}
+
+// 14 Modal
+function openModal(){modal.style.display='block'}
+function closeModal(){modal.style.display='none'}
+
+// 15 Multi step
+let step=1
+function nextStep(){if(step===1){step1.style.display='none';step2.style.display='block';bar.style.width='50%';step++}else{bar.style.width='100%'}}
+
+// 16 Autocomplete
+const names=['Ram','Ravi','Sam','Suresh']
+function suggest(q){suggestions.innerHTML='';names.filter(n=>n.toLowerCase().startsWith(q.toLowerCase())).forEach(n=>suggestions.innerHTML+=`<li>${n}</li>`)}
+
+// 17 Settings
+function saveSetting(c){localStorage.alerts=c.checked}
+
+// 18 Draft
+function saveDraft(){localStorage.draft=draft.value}
+draft.value=localStorage.draft||''
+
+// 19 Logger
+function logActivity(msg){logs.innerHTML+=`<li>${new Date().toLocaleTimeString()} - ${msg}</li>`}
+
+// 20 Toast
+function showToast(msg){toast.innerText=msg;toast.style.display='block';setTimeout(()=>toast.style.display='none',2000)}
+// 21 CRUD
+let crud=[]
+function addCrud(){crud.push(crudInput.value);renderCrud()}
+function renderCrud(){crudList.innerHTML='';crud.forEach((c,i)=>crudList.innerHTML+=`<li>${c} <button onclick="crud.splice(${i},1);renderCrud()">Delete</button></li>`)}
+
+// 22 Dropdown
+function loadCities(){city.innerHTML='';let data={India:['Chennai','Delhi'],USA:['NY','LA']};(data[country.value]||[]).forEach(c=>city.innerHTML+=`<option>${c}</option>`)}
+
+// 23 Validation
+function checkRole(){code.disabled=role.value!=='Admin'}
+
+// 25 Duplicate
+let dups=[]
+function addDup(){if(dups.includes(dup.value))return;dups.push(dup.value);dupList.innerHTML=dups.map(d=>`<li>${d}</li>`).join('')}
+
+// 26 Live Search
+function liveSearch(q){text.innerHTML=text.innerText.replace(new RegExp(q,'gi'),m=>`<span class='highlight'>${m}</span>`)}
+
+// 27 Tabs
+function openTab(n){tab1.style.display=n===1?'block':'none';tab2.style.display=n===2?'block':'none'}
+
+// 28 Data Store
+function saveStore(){localStorage.data=store.value}
+
+// 29 Summary
+function genSummary(){summary.innerText=`Items: ${crud.length}, Duplicates: ${dups.length}`}
+
+// 30 Reusable Form
+function createInput(label){return `<label>${label}<input></label><br>`}
+form.innerHTML=createInput('Name')+createInput('Email')
+// 31 State
+let state={count:0}
+function updateState(v){state.count+=v;stateVal.innerText=state.count}
+updateState(0)
+
+// 32 Role
+function setRole(r){adminPanel.style.display=r==='Admin'?'block':'none'}
+
+// 33 Router
+function route(p){document.querySelectorAll('.route').forEach(d=>d.style.display='none');document.getElementById(p).style.display='block'}
+route('home')
+
+// 34 Rules
+function checkRules(){ruleMsg.innerText=age.value>=18?'Allowed':'Not Allowed'}
+
+// 35 Widgets
+function addWidget(){widgets.innerHTML+=`<div class='widget'>Widget ${widgets.children.length+1}</div>`}
+
+// 36 Offline
+offlineInput.value=localStorage.offline||''
+offlineInput.onkeyup=()=>localStorage.offline=offlineInput.value
+
+// 37 Session
+function startSession(){sessionMsg.innerText='Session Active';setTimeout(()=>sessionMsg.innerText='Session Expired',5000)}
+
+// 38 Content
+function loadContent(){content.innerText='Dynamic content loaded'}
+
+// 40 Theme
+function setTheme(c){document.body.style.background=c;localStorage.themeColor=c}
+if(localStorage.themeColor)document.body.style.background=localStorage.themeColor
+// 41 Admin Panel
+let adminUsers41=[]
+function addAdminUser(){
+  adminUsers41.push(adminUserInput.value)
+  adminUserList.innerHTML=adminUsers41.map(u=>`<li>${u}</li>`).join('')
+  adminUserInput.value=''
+}
+
+// 42 Onboarding
+let onboardStep42=1
+function nextOnboardStep(){
+  onboardStep42++
+  onboardText.innerText='Welcome - Step '+onboardStep42
+}
+
+// 44 Workflow
+function submitWorkflow(){
+  workflowMsg.innerText='Step submitted: '+workflowInput.value
+  workflowInput.value=''
+}
+
+// 45 Error Handling
+function loadDashboardData(){
+  try{
+    throw new Error("Failed to load dashboard data")
+  }catch(e){
+    errorMsg.innerText=e.message
+  }
+}
+
+// 46 Search Filter
+function filterDashboard(q){
+  [...dashboardList.children].forEach(li=>{
+    li.style.display=li.innerText.toLowerCase().includes(q.toLowerCase())?'':'none'
+  })
+}
+
+// 47 Preferences
+function saveUserPreference(val){
+  localStorage.setItem('userTheme',val)
+  prefResult.innerText='Saved preference: '+val
+}
+prefResult.innerText=localStorage.getItem('userTheme')||''
+
+// 49 Performance List
+function renderBigList(){
+  bigList.innerHTML=''
+  const frag=document.createDocumentFragment()
+  for(let i=1;i<=1000;i++){
+    const li=document.createElement('li')
+    li.innerText='Item '+i
+    frag.appendChild(li)
+  }
+  bigList.appendChild(frag)
+}
+
+// 50 Company Ready App
+let finalTasks50=[]
+function addFinalTask(){
+  finalTasks50.push(finalTaskInput.value)
+  finalTaskList.innerHTML=finalTasks50.map(t=>`<li>${t}</li>`).join('')
+  localStorage.setItem('finalTasks',JSON.stringify(finalTasks50))
+  finalTaskInput.value=''
+}
+</script>
+
+</body>
+</html>
